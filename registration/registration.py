@@ -37,6 +37,12 @@ def display_users():
         for user in cursor.fetchall():
             print(f"Логин: {user[0]}, Электронная почта: {user[1]}")
 
+def users():
+    with sqlite3.connect(DB_NAME) as conn:
+        cursor = conn.cursor()
+        username = cursor.execute('SELECT username FROM users')
+        for username in cursor.fetchall():
+            return username[0]
 
 def user_choice():
     print("\n1. Авторизоваться")
@@ -62,6 +68,7 @@ def main():
         email = input("Введите адрес электронной почты нового пользователя: ")
         password = input("Введите пароль нового пользователя: ")
         add_user(username, email, password)
+        return username
     else:
         print("Неверный ввод. Пожалуйста, введите 1 для авторизации или 2 для регистрации.")
 

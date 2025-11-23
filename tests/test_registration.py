@@ -1,7 +1,8 @@
 import pytest
 import sqlite3
 import os
-from registration.registration import create_db, add_user, authenticate_user, display_users
+from registration.registration import create_db, add_user, authenticate_user, display_users, users, main
+
 
 @pytest.fixture(scope="module")
 def setup_database():
@@ -44,3 +45,17 @@ def test_add_new_user(setup_database, connection):
 Тест аутентификации пользователя с неправильным паролем.
 Тест отображения списка пользователей.
 """
+
+def test_check_user():
+    assert add_user('testuser', 'testuser@example.com', 'password123') == False
+
+
+def test_add_new_user_already_exists():
+    add_user('testuser', 'testuser@example.com', 'password123')
+    result = add_user('testuser', 'another@example.com', 'anotherpass')
+    assert result == False
+
+
+def test_auth_nonexistent_user():
+    result = authenticate_user('ghost', 'somepassword')
+    assert result == False 
